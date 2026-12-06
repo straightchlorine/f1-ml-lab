@@ -7,10 +7,15 @@
   {% set lang = config.theme.language %}
   {% if real_page %}
     {#- Bilingual site built twice (PL at /, EN at /en/) with identical page paths.
-    hreflang pairs live in sitemap.xml: head alternates make Material's JS fetch
-    <page>/sitemap.xml (404). hooks/seo.py strips Material's own relative ones. -#}
+    hreflang pairs are declared here and in sitemap.xml. hooks/seo.py strips Material's
+    own relative ones (it also tells ours apart: rel, hreflang, then an absolute href).
+    Material's JS fetches <alternate href>/sitemap.xml for each of them: a 404 that it
+    catches, but the browser logs it. -#}
     {% set url_pl = config.extra.lang_bases.pl ~ page.url %}
     {% set url_en = config.extra.lang_bases.en ~ page.url %}
+    <link rel="alternate" hreflang="pl" href="{{ url_pl }}">
+    <link rel="alternate" hreflang="en" href="{{ url_en }}">
+    <link rel="alternate" hreflang="x-default" href="{{ url_pl }}">
   {% endif %}
   <meta property="og:locale" content="{{ config.extra.og_locale }}">
   <meta property="og:locale:alternate" content="{{ config.extra.og_locale_alternate }}">
