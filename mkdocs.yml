@@ -10,19 +10,21 @@ copyright: Copyright &copy; 2026 Piotr Krzysztof Lis, Jakub Kucharski
 theme:
   name: material
   custom_dir: overrides
+  logo: assets/favicon.svg
+  favicon: assets/favicon.svg
   language: pl
   palette:
     - media: "(prefers-color-scheme: light)"
       scheme: default
-      primary: red
-      accent: red
+      primary: custom
+      accent: custom
       toggle:
         icon: material/brightness-7
         name: Tryb ciemny
     - media: "(prefers-color-scheme: dark)"
       scheme: slate
-      primary: red
-      accent: red
+      primary: custom
+      accent: custom
       toggle:
         icon: material/brightness-4
         name: Tryb jasny
@@ -54,6 +56,9 @@ plugins:
   - social:
       cards_layout_options:
         font_family: Roboto
+        background_color: "#1f0e0f"
+        color: "#ffffff"
+        logo: overrides/assets/favicon.svg
   - mkdocs-jupyter:
       include_source: false # the copies in site/ are CI-rewritten; view-source links to GitHub instead
       ignore_h1_titles: true # nav titles come from `nav:` above, not from notebook H1s

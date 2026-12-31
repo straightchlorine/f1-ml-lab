@@ -17,6 +17,7 @@
     <link rel="alternate" hreflang="en" href="{{ url_en }}">
     <link rel="alternate" hreflang="x-default" href="{{ url_pl }}">
   {% endif %}
+  <meta property="og:site_name" content="{{ config.site_name }}">
   <meta property="og:locale" content="{{ config.extra.og_locale }}">
   <meta property="og:locale:alternate" content="{{ config.extra.og_locale_alternate }}">
   <script type="application/ld+json">
@@ -81,19 +82,26 @@
 
 {% block styles %}
   {{ super() }}
-  {#- WCAG AA contrast: Material's red (#ef5552) is 3.4:1 on white. Darker red for header
-  and light-scheme links (5.6:1); a light red for links on the dark scheme. -#}
   <style>
-    [data-md-color-primary=red] {
+    {#- Theme colours come from the icon: its tile is the dark background, its mark the accent -#}
+    [data-md-color-scheme="default"] {
       --md-primary-fg-color: #c62828;
       --md-primary-fg-color--light: #e53935;
       --md-primary-fg-color--dark: #b71c1c;
+      --md-accent-fg-color: #e53935;
+      --md-typeset-a-color: #b71c1c;
     }
-    [data-md-color-accent=red] { --md-accent-fg-color: #b71c1c; }
-    [data-md-color-scheme=slate] { --md-typeset-a-color: #ef9a9a; }
-    [data-md-color-scheme=slate][data-md-color-accent=red] {
-      --md-accent-fg-color: #ffcdd2;
-      --md-accent-bg-color: hsla(var(--md-hue), 15%, 14%, 1); {#- text on accent, e.g. hovered back-to-top -#}
+    [data-md-color-scheme="slate"] {
+      --md-primary-fg-color: #ff5c5c;
+      --md-primary-fg-color--light: #ff5c5c;
+      --md-primary-fg-color--dark: #b71c1c;
+      --md-primary-bg-color: #1f0e0f;
+      --md-primary-bg-color--light: #1f0e0fcc;
+      --md-accent-fg-color: #ff9a9a;
+      --md-accent-bg-color: #1f0e0f;
+      --md-typeset-a-color: #ff5c5c;
+      --md-default-bg-color: #1f0e0f;
+      --md-code-bg-color: #2e1718;
     }
     {#- mkdocs-jupyter sets these for slate later in <body>; `body` wins on specificity -#}
     body[data-md-color-scheme=slate] .jupyter-wrapper {
@@ -102,7 +110,7 @@
     }
     [data-md-color-scheme=slate] { --md-code-hl-constant-color: #a397e8; --md-code-hl-number-color: #ec7b6e; }
     .md-source__facts { opacity: 1; }
-    .md-header__button:focus-visible, .md-header .md-source:focus-visible { outline-color: #fff; }
+    .md-header__button:focus-visible, .md-header .md-source:focus-visible { outline-color: currentColor; }
     [data-md-color-scheme=default] .jupyter-wrapper .jp-InputPrompt,
     [data-md-color-scheme=default] .jupyter-wrapper .jp-OutputPrompt { color: #616161; }
     [data-md-color-scheme=default] .jupyter-wrapper {
